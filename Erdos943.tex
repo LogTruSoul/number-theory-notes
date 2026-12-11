@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{16,47,70}
+\definecolor{sea}{RGB}{0,103,102}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\setlength{\parskip}{4.2pt plus 0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\baselinestretch}{1.04}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{sea}\textbf{NUMBER THEORY   /   943}}
+\rhead{\small\sffamily\color{ink}RESEARCH DRAFT \quad / \quad 12 DEC 2026}
+\renewcommand{\headrulewidth}{0.45pt}
+\lfoot{\footnotesize\sffamily\color{ink}Powerful integers and truncated Vojta}
+\rfoot{\small\sffamily\color{sea}\thepage}
+\newcommand{\hd}[1]{\par\medskip{\sffamily\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\titleblock}[1]{{\raggedright\sffamily\bfseries\color{ink}\fontsize{22}{25}\selectfont #1\par}\smallskip}
+\newcommand{\lab}[1]{\textbf{\color{sea}#1.}\ }
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sig}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Number}{\#}
+\author{Hanxiao Zhang}
+\newcommand{\authoremail}{zhanghanxiao@westlake.edu.cn}
+\hypersetup{pdftitle={Sums of two powerful numbers under truncated Vojta on products of lines},pdfauthor={Hanxiao Zhang}}
+\begin{document}
+\titleblock{Sums of two powerful numbers under\\truncated Vojta on products of lines}
+{\sffamily\color{ink}\textbf{Hanxiao Zhang}\quad
+  \small\href{mailto:\authoremail}{\authoremail}\par}\smallskip
+
+\lab{Abstract} A positive integer is powerful if each prime divisor occurs at least twice. Assuming the rational-point case of truncated Vojta on products of projective lines, we obtain the subpower upper bound in Erd\H os Problem 943. The same argument gives a subpower upper bound for powerful numbers between consecutive squares. The key is to apply truncation to a tuple of representations of the same integer.
+
+\hd{1 \quad A shared set of exceptional primes}
+
+Write $v_p(a)$ for the exponent of $p$ in $a$. Let $\mathcal P$ be any finite set of primes and put $P=\prod_{p\in\mathcal P}p$. We call $a$ powerful outside $\mathcal P$ if $v_p(a)\ne1$ for all $p\notin\mathcal P$. This includes $1$. Count ordered pairs of positive integers.
+
+\lab{Theorem 1} Assume (V) below for each fixed dimension. For all $B\ge0$ and $\eps>0$, uniformly for integers $n\ge2$ and sets $\mathcal P$ with $P\le n^B$,
+\[
+ \#\{(a,b):a+b=n,\ a,b\text{ powerful outside }\mathcal P\}
+       \ll_{B,\eps} n^\eps .
+\]
+In particular $\mathcal P=\varnothing$ gives the requested bound for Problem 943. This is an upper bound, allowing zero representations.
+
+\lab{Theorem 2} Under the same hypothesis, fix an integer $k\ge2$ and $C>0$. An integer is $k$-full if each nonzero prime exponent is at least $k$. Uniformly for integers $X\ge2$,
+\[
+ \#\{m\in[X,X+CX^{1-1/k}]: m\text{ is } k\text{-full}\}
+ \ll_{k,C,\eps} X^\eps .
+\]
+Taking $X=t^2$, $k=2$, $C=3$ yields $h(t)\ll_\eps t^\eps$ in Problem 942. The logarithmic order asked for there remains undetermined.
+
+\hd{2 \quad The precise arithmetic input}
+
+For $x=A/M\in\Q\setminus\{0,1\}$ in lowest terms with $M>0$, write
+\[
+ h(x)=\log\max(|A|,M),\qquad R(x)=|A(M-A)M|.
+\]
+Write $\rad(m)=\prod_{p\mid m}p$ for $m\ge1$. For fixed $r\ge1$ and $\eta>0$, outside a fixed proper closed subset of $(\PP^1)^r$, our input is
+\begin{equation}
+ (1-\eta)\sum_{i=1}^r h(x_i)
+ \le \log\rad\left(\prod_{i=1}^r R(x_i)\right)+O_{r,\eta}(1). \tag{V}
+\end{equation}
+This note is conditional on (V). It uses the announced statement described in [1] and does not verify its proof. The dimension $r$ will depend on the desired exponent and is fixed before varying $n$.
+
+\newpage
+\hd{3 \quad Why the radical is taken only once}
+
+On $Y=(\PP^1)^r$ put $D=\sum_i\pi_i^*([0]+[1]+[\infty])$ and $H=\sum_i\pi_i^*[\infty]$. The boundary $D$ is reduced with simple normal crossings. The divisor $H$ is ample and $K_Y+D\sim H$. Apply the bounded-degree truncated Vojta inequality over $\Q$, with point field $\Q$, degree bound one, big divisor $H$ and set of places $\{\infty\}$. The height of $H$ is $\sum_i h(x_i)+O_r(1)$.
+
+In the integral product model, a primitive coordinate pair $(A_i,M_i)$ gives local intersection multiplicity $v_p(A_i(M_i-A_i)M_i)$. At each prime the contribution for the whole divisor is
+\[
+ \min\left(1,\sum_i v_p(R(x_i))\right)\log p .
+\]
+Consequently the count is exactly the radical in (V) for these local functions, up to a bounded change for fixed choices of heights. This derives (V) from [1]. Truncating each coordinate separately would lose the saving.
+
+\lab{Lemma 3} Fix $B_0,C_0,C_1\ge0$ and $\gamma>0$. Suppose $X\ge2$, $\prod_{p\in S}p\le X^{B_0}$ and $\mathcal T$ is a finite set of rational numbers different from $0,1$. Write $\rad_{S^c}$ for the product of prime divisors outside $S$. If each $x\in\mathcal T$ satisfies
+\[
+ h(x)\le C_0\log X+C_1,\qquad
+ \log\rad_{S^c}R(x)\le h(x)-\gamma\log X+C_1 ,
+\]
+then (V) implies $\#\mathcal T=O_{B_0,C_0,C_1,\gamma}(1)$.
+
+\textit{Proof.} Fix $r$ with $r\gamma>2B_0+1$ and take $\eta>0$ with $\eta(C_0+1)<\gamma/2$. For any tuple in $\mathcal T^r$ outside the exceptional set of (V), the contribution of $S$ is at most $B_0\log X$ in total. Hence
+\[
+ (r\gamma-B_0-\eta r C_0)\log X\le O_{r,\eta,C_1}(1).
+\]
+For all sufficiently large $X$ this is impossible. The full Cartesian power $\mathcal T^r$ therefore lies in the fixed exceptional set. On the affine chart choose a nonzero polynomial vanishing on that set, and let $D_0$ be its maximum degree in an individual variable. If $\#\mathcal T>D_0$, repeated univariate interpolation forces this polynomial to vanish identically. For bounded $X$ the height restriction suffices. \hfill$\square$
+
+\hd{4 \quad Large squarefree parts}
+
+In Theorem 1 enlarge $\mathcal P$ to $S=\mathcal P\cup\{p:p\mid n\}$. Thus $\prod_{p\in S}p\le n^{B+1}$. For a representation set $d=(a,b)$, $A=a/d$, $A'=b/d$, $M=n/d$, $x=A/M=a/n$. Then $R(x)=AA'M$ and $h(x)=\log M$. Define
+\[
+ U=\prod_{\substack{p\notin S\\ v_p(ab)\ \mathrm{odd}}}p.
+\]
+Every prime in $U$ occurs to exponent at least three, and all prime factors of $d$ lie in $S$.
+
+\newpage
+\hd{5 \quad Counting the remaining representations}
+
+For $p\notin S$ the local inequality $2\,\mathbf 1_{e>0}+\mathbf 1_{e\ {\rm odd}}\le e$ holds for $e=v_p(ab)$, since $e\ne1$. It follows that
+\[
+ \rad_{S^c}(AA'M)^2\,U\le AA'\le M^2 .
+\]
+Fix $\delta>0$. Lemma 3 with $X=n$ and $\gamma=\delta/2$ bounds the number of representations with $U>n^\delta$ by $O_{B,\delta}(1)$. Indeed, $x$ determines $a$ once $n$ is fixed. The common set $S$ may vary with $n$ because the places in (V) were fixed throughout.
+
+Write $a=u s^2$ and $b=v t^2$ with $u,v$ squarefree. For $p\notin S$ the prime $p$ cannot divide both $a$ and $b$, so the outside parts of $u,v$ are coprime and have product $U$. On the part $U\le n^\delta$ the number of pairs $(u,v)$ is at most
+\[
+ 4^{|S|}\sum_{j\le n^\delta}2^{\omega(j)}\le n^{\delta+o_{B,\delta}(1)}.
+\]
+Here $4^{|S|}=n^{o_B(1)}$ follows from $|S|!\le\prod_{p\in S}p$, and $2^{\omega(j)}\le\tau(j)=j^{o(1)}$ as $j\to\infty$.
+
+For a fixed pair use the imaginary quadratic field $K=\Q(\sqrt{-uv})$. Each solution of $u s^2+v t^2=n$ gives a distinct algebraic integer
+\[
+ z=u s+t\sqrt{-uv},\qquad N_{K/\Q}(z)=un\le n^2 .
+\]
+The number of integral ideals of norm $m$ is at most $\tau(m)$. At a rational prime of exponent $e$ there are $e+1$ possibilities in the split case and at most one otherwise. Each principal ideal has at most six generators, by the unit bound in imaginary quadratic fields. This gives at most $6\tau(un)=n^{o(1)}$ as an upper bound, uniformly in $u,v$. No unique factorization of elements is required. Taking $\delta=\eps/2$ proves Theorem 1. \hfill$\square$
+
+\hd{6 \quad The same argument for short intervals}
+
+Omit $m=X$ at a cost of one. For $b=m-X>0$ take $d=(m,X)$, $x=m/X$ and $S=\{p:p\mid X\}$. Put
+\[
+ U=\prod_{\substack{p\notin S\\ v_p(m)>0,\ k\nmid v_p(m)}}p .
+\]
+At these primes the exponent is at least $k+1$. Thus
+\[
+ \rad_{S^c} R(x)\le (m/d)^{1/k} U^{-1/k}(b/d)
+ \le C(m/d)U^{-1/k}.
+\]
+The last step uses $b\le CX^{1-1/k}$, $X\le m$ and $d\ge1$. Since $h(x)=\log(m/d)\le\log X+O_C(1)$, Lemma 3 leaves only $O_{k,C,\delta}(1)$ values with $U>X^\delta$.
+
+\newpage
+\hd{7 \quad Finishing the interval bound}
+
+Write $m=v t^k$ with $v$ free of $k$th powers. Outside $S$ the radical of $v$ is $U$. At each prime in $S$ its exponent has at most $k$ choices, and at each prime of $U$ at most $k-1$. The number of possible $v$ for $U\le X^\delta$ is therefore at most
+\[
+ k^{|S|}\sum_{j\le X^\delta}(k-1)^{\omega(j)}
+ \le X^{\delta+o_{k,\delta}(1)}.
+\]
+For each $v$, the allowed $t$ lie in an interval of length at most
+\[
+ \frac{(X+CX^{1-1/k})^{1/k}-X^{1/k}}{v^{1/k}}
+ \le \frac{C}{k v^{1/k}} .
+\]
+This gives $O_C(1)$ integers per $v$. Choosing $\delta=\eps/2$ completes Theorem 2. \hfill$\square$
+
+\hd{8 \quad A further consequence for primitive sums}
+
+\lab{Corollary 4} Fix integers $j,k\ge2$ with $1/j+1/k<1$. Under (V), the number of coprime positive pairs $a+b=n$ with $a$ $j$-full and $b$ $k$-full is bounded independently of $n$.
+
+\textit{Proof.} With $S=\{p:p\mid n\}$ and $x=a/n$ we have $h(x)=\log n$ by coprimality. The outside radical is at most $a^{1/j}b^{1/k}\le n^{1/j+1/k}$. Apply Lemma 3 with $\gamma=1-1/j-1/k$. \hfill$\square$
+
+For example, this bounds the number of primitive representations as the sum of a square and a positive cube by an absolute constant under (V). At the endpoint $j=k=2$, no such constant is claimed. The small squarefree parts in Section 5 require a separate count.
+
+\hd{References and scope}
+\small
+[1] L. Alp\"oge, \href{https://alpo.ge/statements_only.tar.gz}{December 2026 statement archive}, \texttt{VojtaConjecture.lean}, definitions \texttt{truncatedCount} (line 186), \texttt{Inequality} (322--325) and the bounded-degree clause of \texttt{VojtaBothDegrees} (348--354). See also the \href{https://amosturchet.github.io/0812-consequences/}{catalogue of consequences}. The public statement is used as a hypothesis.
+
+[2] T. F. Bloom, \href{https://www.erdosproblems.com/943}{Erd\H os Problem 943} and \href{https://www.erdosproblems.com/942}{Problem 942}. The latter asks for an extremal logarithmic order, a stronger conclusion than Theorem 2.
+
+[3] P. Chojecki, \href{https://www.ulam.ai/research/erdos943.pdf}{Erd\H os Problem 943 on sums of two squarefull numbers}, 2026. See also the \href{https://erdosproblems.ai/wiki/theory/number_theory/L24_powerful_sum_bound}{account of the Plasma AI argument}. The fixed-coefficient quadratic norm count has precedents. The step to check here is the shared-prime estimate in Lemma 3.
+
+\end{document}

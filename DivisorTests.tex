@@ -1,0 +1,169 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{16,47,70}
+\definecolor{sea}{RGB}{0,103,102}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\setlength{\parskip}{4.2pt plus 0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\baselinestretch}{1.04}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{sea}\textbf{NUMBER THEORY / DIVISOR FUNCTIONS}}
+\rhead{\small\sffamily\color{ink}RESEARCH DRAFT \quad / \quad 12 DEC 2026}
+\renewcommand{\headrulewidth}{0.45pt}
+\lfoot{\footnotesize\sffamily\color{ink}Divisor counts and prime signatures}
+\rfoot{\small\sffamily\color{sea}\thepage}
+\newcommand{\hd}[1]{\par\medskip{\sffamily\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\titleblock}[1]{{\raggedright\sffamily\bfseries\color{ink}\fontsize{22}{25}\selectfont #1\par}\smallskip}
+\newcommand{\lab}[1]{\textbf{\color{sea}#1.}\ }
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sig}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Number}{\#}
+\author{Hanxiao Zhang}
+\newcommand{\authoremail}{zhanghanxiao@westlake.edu.cn}
+\hypersetup{pdftitle={When do divisor counts determine the prime exponents of neighbours?},pdfauthor={Hanxiao Zhang}}
+\begin{document}
+
+\titleblock{When do divisor counts determine\\the prime exponents of neighbours?}
+{\sffamily\color{ink}\textbf{Hanxiao Zhang}\quad
+  \small\href{mailto:\authoremail}{\authoremail}\par}\smallskip
+
+\lab{Abstract} Fix any finite list of divisor functions. Among consecutive integers on which all these functions agree, a positive limiting fraction have different prime exponent multisets. In contrast, one order tending to infinity suffices in relative density. We give a uniform estimate allowing the order to be chosen after seeing the two integers. The analytic inputs are two results of Visio-Vanitas [1].
+
+\hd{1 \quad A fixed list versus one large order}
+
+Let $\sg(m)$ be the multiset of positive exponents in the prime factorization of $m$. Write $\Omega(m)$ for their sum and $\omega(m)$ for their number. Put $U=\log\log X$. For $k\ge2$, the number of ordered factorizations of $m$ into $k$ positive integers is
+\[
+ d_k(m)=\prod_{j\in\sg(m)} B_j(k),\qquad
+ B_j(z)=\frac{z(z+1)\cdots(z+j-1)}{j!}.
+\]
+For instance $242=2\cdot11^2$ and $243=3^5$ have $d_2=6$ on both sides, but $d_3$ is $18$ and $21$, respectively. In contrast $44=2^2\cdot11$ and $45=3^2\cdot5$ agree for every $k$.
+
+\lab{Theorem} For a nonempty finite set $\mathcal K\subseteq\{2,3,\ldots\}$ let $A_{\mathcal K}(X)$ consist of $1\le n\le X$ with $d_k(n)=d_k(n+1)$ for all $k\in\mathcal K$. Let $T(X)$ be the set with equal signatures. Then for fixed $\mathcal K$,
+\[
+ |T(X)|\sim C_{\rm sig}\frac{X}{2\sqrt{\pi U}},\qquad
+ |A_{\mathcal K}(X)|\sim C_{\mathcal K}\frac{X}{2\sqrt{\pi U}},
+ \qquad C_{\mathcal K}>C_{\rm sig}>0.
+\]
+The strict inequality persists if agreement of $\omega$ and $\Omega$ is required as well, with a possibly different constant. Uniformly for integers $K\ge2$ and sufficiently large $X$,
+\begin{equation}
+ \#\{n\le X:n\notin T(X),\ \exists\, k\ge K,\ d_k(n)=d_k(n+1)\}
+ \ll \frac{X}{\sqrt U}\exp\!\left(-c\frac{\log(2K)}{\log\log(3K)}\right)
+\end{equation}
+for some absolute $c>0$. In particular for varying finite nonempty $\mathcal K_X$, the fraction of false matches among passes tends to zero if and only if $\max\mathcal K_X\to\infty$.
+
+\hd{2 \quad An integer root bounds all possible orders}
+
+Let $H(m)$ be the submultiset of exponents $j\ge2$ and let $W(m)$ be its sum. Write $W=W(n)+W(n+1)$ and $D=\Omega(n+1)-\Omega(n)$. If a test passes, then $|D|\le W$, since
+\[
+ \Omega(m)-W(m)\le\log_k d_k(m)\le\Omega(m).
+\]
+Indeed $1\le B_j(k)\le k^j$ by counting multisets and sequences.
+
+\newpage
+\hd{3 \quad A uniform estimate for false matches}
+
+For a false match the polynomial $d_z(n)-d_z(n+1)$ given by the product formula is nonzero. The multiplicity at $-r$, for any integer $r\ge0$, of a single product equals the number of exponents greater than $r$. These multiplicities recover the multiset. Multiply the difference by the product of $j!$ over \emph{both} high multisets. The multiplier is at most $W!$ by the multinomial formula. The resulting integral polynomial has sum of absolute coefficients at most $2W!$, because each original product has nonnegative coefficients summing to one at $z=1$.
+
+After stripping the largest power of $z$, a positive integer root $k$ divides the nonzero constant coefficient. Thus $K\le k\le 2W!$. A false match has $W\ge2$, so
+\[
+ W\gg \log(2K)/\log\log(3K).
+\]
+
+\lab{Analytic inputs} Take $n$ uniform in $[1,X]\cap\Z$ and write $e(t)=\exp(2\pi i t)$. By [1], for one-bounded multiplicative $f,g$ and $f(p)=e(\alpha)$ at every prime, $|\alpha|\le1/2$,
+\begin{equation}
+ |\E f(n)g(n+1)|\ll \exp(-c U\alpha^2). 
+\end{equation}
+For clarity we detail the small-frequency extension needed here. The binary estimate in [1] bounds the left side by $O(\exp(-cM_*)+(\log X)^{-c})$, where
+\[
+ M_*=\inf_{\chi\bmod q,t}\sum_{p\le X/2}
+ \frac{1-\Re(f(p)\overline{\chi(p)p^{it}})}p,\quad
+ q\le(\log(2X^2))^{1/125},\quad |t|\le X^2.
+\]
+For nonprincipal $\chi$ or $|t|\ge2U$, the first prime-band estimate in [2] gives $\gg U$ by subtracting the modulus of a twisted prime sum from the band mass. The second gives the same for principal $\chi$ and $(\log X)^{-1/2}\le|t|<2U$. Both use only unit modulus of the constant phase. For principal $\chi$ and smaller $t$, restrict to
+\[
+ \exp((\log X)^{1/8})<p\le\exp((\log X)^{1/4}).
+\]
+Here $p>q$ and $p^{it}=1+O((\log X)^{-1/4})$. The reciprocal mass is $U/8+O(1)$, so $1-\cos(2\pi\alpha)\ge8\alpha^2$ gives $M_*\ge c_0 U\alpha^2-O(1)$. This proves (2) down to zero frequency.
+
+\lab{Lemma} Uniformly for integers $w\ge0$ and $m$, one has
+\[
+ \Prob(W=w,D=m)\ll U^{-1/2}\exp(-c_1 w).
+\]
+\textit{Proof.} The phase $e(\alpha D+\beta W)$ splits into two multiplicative functions with prime values $e(-\alpha)$ and $e(\alpha)$. Fourier inversion in $\beta$ and (2) yield
+\[
+ |\E\,\mathbf 1_{W=w}e(\alpha D)|\ll \exp(-c U\alpha^2).
+\]
+
+\newpage
+\hd{4 \quad From the local estimate to the limiting constants}
+
+For $1<z<2^{1/4}$ we also have $\Prob(W=w)\ll z^{-w}$. Indeed, for $Y\ge1$,
+\[
+ \frac1Y\sum_{a\le Y}z^{2W(a)}
+ \le\prod_p\left(1+\sum_{j\ge2}\frac{z^{2j}}{p^j}\right)<\infty.
+\]
+Expand the divisor majorant that allows every $p^j\mid a$ with $j\ge2$, then apply Cauchy--Schwarz to $n,n+1$. Taking the geometric mean of the two bounds and integrating over $\alpha\in[-1/2,1/2]$ proves the lemma. \hfill$\square$
+
+Summing the lemma over $|m|\le w$ and $w\gg\log(2K)/\log\log(3K)$ proves (1), after decreasing the constant in the exponential.
+
+\lab{Local model} Choose independent Haar-uniform $Z_p\in\Z_p$ for the primes $p$. Record $v_p(Z_p)$ and $v_p(Z_p+1)$ on the respective sides only when at least two. The two resulting high multisets $H_0,H_1$ are finite almost surely since $\sum_p2/p^2<\infty$. Define $C_{\rm sig}=\Prob(H_0=H_1)$. It is at least $\prod_p(1-2/p^2)>0$.
+
+For fixed high multisets $H_i$ of sums $s_i$, the difference in singleton counts (right minus left) is $m-s_1+s_0$ when $D=m$. Define $C_{\mathcal K}$ as the probability that some integer $m$ solves
+\[
+ k^{m-s_1+s_0}\prod_{j\in H_1} B_j(k)
+ =\prod_{j\in H_0} B_j(k)\qquad(k\in\mathcal K).
+\]
+At most one $m$ works. Optional agreement of $\Omega,\omega$ adds the constraints $m=0$ and $m-s_1+s_0+|H_1|-|H_0|=0$.
+
+\lab{Justification} First restrict to $W\le B$ and $|D|\le B$ with $B$ fixed. If high exponents at primes $p>y$ are ignored, the remaining data are specified by finitely many residue classes modulo $\prod_{p\le y}p^{B+1}$, rejecting exponents $>B$. For each fixed $m$ the local limit theorem [1] gives probability
+\[
+ \frac{1}{2\sqrt{\pi U}}\left(\Pr(\text{specified local data})+o_{B,y}(1)\right)
+\]
+for those data and $D=m$. Indeed each class has the same main term divided by the modulus. The Chinese remainder theorem identifies the local probabilities.
+
+For a fixed $m$ the cost of ignoring squares $p^2$ with $p>y$ is $O(1/\sqrt{yU})$ in probability. Let $J(a)$ be the indicator that no such square divides $a$. The Fourier transform of the discarded part is
+\[
+ \E\,e(\alpha D)(1-J(n)J(n+1)).
+\]
+
+\newpage
+\hd{5 \quad Why no fixed finite list suffices}
+
+This transform is $O(1/y)$ by counting multiples of squares, and $O(\exp(-c U\alpha^2))$ by applying (2) to each of the two products, since $J$ is multiplicative and $J(p)=1$. Take the geometric mean and integrate as before. After $X\to\infty$ let $y\to\infty$, then $B\to\infty$. For both types of matches, the omitted $W>B$ tail is $O(\exp(-c_2 B)/\sqrt U)$ by the lemma and $|D|\le W$. This proves the asserted asymptotics.
+
+\lab{Strictness} Choose $J$ large. Form the integer matrix whose column for $2\le j\le J$ is
+\[
+ \left(1,\ j,\ \big(v_p(B_j(k))\big)_{k\in\mathcal K,\ p\le J+\max\mathcal K}\right)^{\!\mathsf T}.
+\]
+These rows include all possible prime factors because $B_j(k)=\binom{k+j-1}{j}$. For fixed $\mathcal K$ the row count is $2+|\mathcal K|\pi(J+\max\mathcal K)=o(J)$. Thus there is a nonzero integral linear relation among the columns. The first row forces both positive and negative coefficients.
+
+Read the two sides as multiplicities of two different high multisets. The first two rows ensure they have the same length and sum. The valuation rows ensure identical products for all the chosen tests. Consequently $m=0$ works, even with the two optional constraints. This pair of multisets has strictly positive probability. Assign its entries to distinct primes with the prescribed valuation on the desired side, making the other side a unit. At all remaining primes ask for no square on either side. The resulting probability is a finite positive factor times a convergent positive product. Thus $C_{\mathcal K}>C_{\rm sig}$.
+
+For a varying list with maximum tending to infinity, divide (1) by the asymptotic for $|T(X)|$. Conversely a bounded subsequence of maxima has a further subsequence with a fixed list. Strictness gives a positive limiting fraction of false matches there. \hfill$\square$
+
+\lab{A concrete coincidence} The two high multisets
+\[
+ \{2,6,9,23\}\quad\text{and}\quad\{3,3,14,20\}
+\]
+both have length $4$ and sum $40$. The products of $B_j(2)$ equal $5\,040$ on both sides, and those of $B_j(3)$ equal $2\,772\,000$. At order four the products are $480\,480\,000$ and $481\,712\,000$. Adding the same number of singletons to both lists preserves the first two equalities. The positive-probability argument above realizes these patterns among neighbours, without specifying the number of singletons in advance.
+
+\hd{Sources and relation to earlier work}
+\small
+[1] Visio-Vanitas, \href{https://github.com/Visio-Vanitas/all-scales-eps-elliott/blob/c0eb4c84dda75f7c2baaa7927cfa5b72f695a960/lean/AllScalesEPSElliott/UnconditionalMain.lean#L25-L51}{quantitative binary Elliott estimate} and \href{https://github.com/Visio-Vanitas/all-scales-eps-elliott/blob/c0eb4c84dda75f7c2baaa7927cfa5b72f695a960/lean/AllScalesEPSElliott/UnconditionalMain.lean#L263-L273}{local limit theorem on progressions}, public Lean source at revision \texttt{c0eb4c8}. We use these statements as inputs without recompilation.
+
+[2] Same repository, \href{https://github.com/Visio-Vanitas/all-scales-eps-elliott/blob/c0eb4c84dda75f7c2baaa7927cfa5b72f695a960/lean/AllScalesEPSElliott/HighFrequency/ThreeRegimePhaseDistance.lean#L37-L113}{three ranges for the phase distance}, especially lines 69--90, and \href{https://github.com/Visio-Vanitas/all-scales-eps-elliott/blob/c0eb4c84dda75f7c2baaa7927cfa5b72f695a960/lean/AllScalesEPSElliott/Stage2Elliott/ElliottScale.lean#L12-L18}{distance normalization}. The final small-twist range is handled directly on page 2.
+
+[3] D. Corwin, \href{https://mathoverflow.net/questions/32412/question-on-consecutive-integers-with-similar-prime-factorizations}{MathOverflow question on consecutive integers with similar prime factorizations}, 2010. See also S. Ringer, \href{https://hexagonmath.org/pdf/2612.01141v1#page=27}{Corollary 4.7}, for a related fixed-mark local limit law. One can encode $H$ by assigning a distinct prime to each exponent $j\ge2$. Our focus here is the distinction between a fixed list and a growing order, including the union over all large orders.
+
+\end{document}

@@ -1,0 +1,165 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{16,47,70}
+\definecolor{sea}{RGB}{0,103,102}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\setlength{\parskip}{4.2pt plus 0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\baselinestretch}{1.04}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{sea}\textbf{NUMBER THEORY / 829}}
+\rhead{\small\sffamily\color{ink}RESEARCH DRAFT \quad / \quad 12 DEC 2026}
+\renewcommand{\headrulewidth}{0.45pt}
+\lfoot{\footnotesize\sffamily\color{ink}Coprime cubes and denominator primes}
+\rfoot{\small\sffamily\color{sea}\thepage}
+\newcommand{\hd}[1]{\par\medskip{\sffamily\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\titleblock}[1]{{\raggedright\sffamily\bfseries\color{ink}\fontsize{22}{25}\selectfont #1\par}\smallskip}
+\newcommand{\lab}[1]{\textbf{\color{sea}#1.}\ }
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sig}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Number}{\#}
+\author{Hanxiao Zhang}
+\newcommand{\authoremail}{zhanghanxiao@westlake.edu.cn}
+\hypersetup{pdftitle={How often can a number be written as a sum of two coprime cubes?},pdfauthor={Hanxiao Zhang}}
+\begin{document}
+
+\titleblock{How often can a number be written\\as a sum of two coprime cubes?}
+{\sffamily\color{ink}\textbf{Hanxiao Zhang}\quad
+  \small\href{mailto:\authoremail}{\authoremail}\par}\smallskip
+
+\lab{Abstract} Under rational-point truncated Vojta on products of lines, the number of primitive representations by two positive cubes is bounded by an absolute constant. More generally we obtain a subexponential bound in the number of allowed denominator primes, uniformly in the cube-free twist. This settles one of two estimates in a recent reduction of Erd\H os Problem 829. The full problem remains open in this argument.
+
+\hd{1 \quad Statements and examples}
+
+The two representations $1729=1^3+12^3=9^3+10^3$ are primitive. The two representations $4104=2^3+16^3=9^3+15^3$ have common divisors $2$ and $3$, respectively. This distinction appears in the decomposition of Venkat [1].
+
+Let $U(n)$ count positive integer pairs $a\le b$ with $a^3+b^3=n$, and $P(n)$ count those with $(a,b)=1$. Write $n=dm^3$ with $d>0$ cube-free. If $g=(a,b)$ then $g\mid m$, and dividing by $g$ gives
+\[
+ U(dm^3)=\sum_{q\mid m}P(dq^3),\qquad q=m/g .
+\]
+Let $S$ be a finite set of rational primes, $s=|S|$, and $\omega$ the number of distinct prime factors. All upper bounds below assume (V) on page 2.
+
+\lab{Theorem 1} Uniformly in $d$ cube-free and $S$, for each $\eps>0$,
+\[
+ \#\{(u,v)\in\Z[S^{-1}]^2:u^3+v^3=d\}\ll_\eps\exp(\eps s).
+\]
+Here $\Z[S^{-1}]$ allows arbitrary powers of primes of $S$ in the denominators. In particular
+\[
+ P(n)\ll 1,\qquad U(dm^3)\ll_\eps\exp(\eps\,\omega(m)).
+\]
+The bound for $P(n)$ follows directly from Lemma 2 below, including when $n$ is not cube-free. No constant in the first assertion depends on $d$ or on the sizes of the primes.
+
+\lab{Theorem 3} For any fixed $\delta>0$, the number of pairs counted by $U(n)$ with $n/(a,b)^3\ge n^\delta$ is $O_\delta(1)$. Consequently for every $\eta>0$ there is a constant $B_\eta$ such that
+\[
+ X^{1/3}\ll_{B} \#\{1\le n\le X:U(n)>B\}\ll_\eta X^{1/3+\eta}
+ \qquad (B\ge B_\eta\ \text{fixed}).
+\]
+The lower bound is elementary given standard facts on elliptic curves. The threshold in the upper bound may depend on $\eta$.
+
+\newpage
+\hd{2 \quad A uniform bound with shared primes}
+
+For a reduced fraction $x=A/M$ with $M>0$ and $x\ne0,1$, write $h(x)=\log\max(|A|,M)$ and $R(x)=|A(M-A)M|$. Let $\rad_{T^c}$ omit primes in $T$ from the radical. The arithmetic input is that, for each fixed $r$ and $\theta>0$,
+\begin{equation}
+ (1-\theta)\sum_{i=1}^r h(x_i)
+ \le \log\rad\left(\prod_{i=1}^r R(x_i)\right)+O_{r,\theta}(1) \tag{V}
+\end{equation}
+outside a fixed proper closed subset of $(\PP^1)^r$. This is the rational case of [2] for the sum of coordinate pullbacks of $[0]+[1]+[\infty]$. The canonical divisor plus this normal crossings boundary is linearly equivalent to the sum of the infinity divisors, which is ample. At each finite prime the total local multiplicity is $\sum_i v_p(R(x_i))$. Truncate the total at one. This gives (V) with the archimedean place excluded.
+
+\lab{Lemma 2} Let $T$ be any finite set of primes. Fix $B,C\ge0$ and $0<\gamma<1$. There are $O_{B,C,\gamma}(1)$ rational numbers $x$ satisfying both
+\[
+ \log\prod_{p\in T}p\le B h(x)+C,\quad
+ \log\rad_{T^c}R(x)\le(1-\gamma)h(x)+C.
+\]
+\textit{Proof.} Choose $r$ with $r\gamma>2B$ and put $\theta=\gamma/2$. Apply (V) to any $r$ such numbers outside the exceptional set. The contribution of $T$ is paid only once, hence it is at most $B\min_i h(x_i)+C$. Consequently
+\[
+ (\gamma/2-B/r)\sum_i h(x_i)\ll_{r,\gamma,C}1
+\]
+where the right side includes the constant of (V). Remove a fixed bounded-height set, of bounded cardinality over $\Q$. The remaining set has its entire Cartesian $r$th power in the exceptional set. On the affine chart a nonzero polynomial vanishes there. If the set had more elements than the maximum individual degree of that polynomial, successive univariate interpolation would force the polynomial to be zero. \hfill$\square$
+
+\hd{3 \quad Two immediate bounds}
+
+A primitive pair $a^3+b^3=M$ with $a,b>0$ gives $x=a^3/M$ of height $\log M$. For $T$ containing all primes of $M$ the outside radical is at most $ab\le M^{2/3}$. Taking $T$ to be the support of $M$ proves $P(M)\ll1$.
+
+For a general representation $a^3+b^3=n$ put $g=(a,b)$ and $M=n/g^3$. The reduced fraction $x=a^3/n=(a/g)^3/M$ determines $a,b$ once $n$ is fixed. For $M\ge n^\delta$ use $T=\{p:p\mid n\}$ and $B=1/\delta$ in Lemma 2. This proves the first part of Theorem 3.
+
+\newpage
+\hd{4 \quad Selecting a small set of denominator primes}
+
+Take $u=A/q,\ v=B'/q$ with common denominator $q>0$ and $\gcd(A,B',q)=1$. Then
+\[
+ A^3+(B')^3=dq^3=M .
+\]
+If a prime divided both numerators it would not divide $q$, forcing its cube to divide $d$. Hence $(A,B')=1$. Omit the at most two solutions with a zero coordinate. Put $x=A^3/M=u^3/d$. This is reduced and determines $(u,v)$ for fixed $d$, since cubing is injective on the rationals. Moreover
+\[
+ H=\exp h(x)=\max(|A|^3,M),\qquad |AB'|\le 2^{1/3}H^{2/3}.
+\]
+
+Fix $0<\lambda<1/2$. Of the primes of $q$ select the $\lceil\lambda\,\omega(q)\rceil$ largest, calling this set $L$. For $q=1$ take $L=\varnothing$. The average logarithm of those selected is at least the average over all the prime factors. Thus
+\[
+ \prod_{p\in L}p\ge\rad(q)^\lambda .
+\]
+For a \emph{fixed} choice of $L$, include the prime divisors of $d$ in $T=L\cup\{p:p\mid d\}$. We have $\prod_{p\in T}p\le dq\le H$. Also
+\[
+ \rad_{T^c}R(x)
+ \le |AB'|\frac{\rad(q)}{\prod_{p\in L}p}
+ \le 2^{1/3} H^{2/3} q^{1-\lambda}
+ \le 2^{1/3} H^{1-\lambda/3}.
+\]
+Lemma 2 bounds the number of solutions per choice by $O_\lambda(1)$, independently of the denominator and twist. For $s>0$, the number of possible sets $L$ is at most
+\[
+ \sum_{j\le \lceil\lambda s\rceil}\binom{s}{j}
+ \le \frac{1-\lambda}{\lambda}\exp\!\left(s\,\mathcal H(\lambda)\right),
+ \qquad \mathcal H(t)=-t\log t-(1-t)\log(1-t).
+\]
+Indeed weight the binomial sum by $(\lambda/(1-\lambda))^j$ and use the binomial theorem. Taking $\mathcal H(\lambda)<\eps$ gives Theorem 1, with $s=0$ immediate from the same lemma.
+
+To recover $U(dm^3)$ take $u=a/m,\ v=b/m$ and $S=\{p:p\mid m\}$. Thus if $\omega(m)\le C\log\log(3n)$ for fixed $C>0$, then for every $\rho>0$,
+\[
+ U(n)\ll_{C,\rho}(\log(3n))^\rho .
+\]
+This includes all cube-free $n$ with a stronger constant bound. The argument places no restriction on prime exponents in $m$. \hfill$\square$
+
+\newpage
+\hd{5 \quad Counting integers with many representations}
+
+Fix $0<\delta<1$. By Section 3, if $U(n)$ exceeds a constant $B_\delta'$, at least one representation has $n/g^3<n^\delta$. In particular $n=jg^3$ for a positive integer $j<X^\delta$ when $n\le X$. Therefore
+\[
+ \#\{n\le X:U(n)>B_\delta'\}
+ \le \sum_{j\le X^\delta}(X/j)^{1/3}
+ \ll X^{1/3+2\delta/3}.
+\]
+Choose $\delta$ small in terms of $\eta$. This proves the upper bound of Theorem 3.
+
+For completeness, fix any $B$. There is a positive integer $n_0$ with more than $B$ unordered positive representations. One way to see this is to use the plane cubic $u^3+v^3=9$. On the Weierstrass model
+\[
+ Y^2=X^3-432\cdot9^2,\qquad X=\frac{108}{u+v},\quad
+ Y=\frac{324(u-v)}{u+v},
+\]
+the point $(1,2)$ corresponds to $P=(36,-108)$. Direct doubling and addition give $2P=(252,3996)$ and $3P=(73,-595)$. The Nagell--Lutz theorem [3] excludes torsion since $5$ divides the nonzero ordinate of $3P$ and the discriminant has prime factors only $2,3$.
+
+By compactness of the real elliptic curve, distinct multiples of this infinite-order point have differences tending to the identity along a subsequence. Translating by $P$ gives infinitely many rational points arbitrarily close to $(1,2)$ on the cubic, with $0<u<v$. Clear the denominators of any $\lfloor B\rfloor+1$ of them by a common factor $l$, giving $n_0=9l^3$. Each $n_0t^3$ has at least as many representations. This gives the lower bound. \hfill$\square$
+
+\hd{6 \quad What remains in Problem 829}
+
+Venkat [1] separates the primitive count and the number of occupied divisors $q\mid m$. The primitive estimate is obtained here with an absolute constant. For the second estimate we have a bound $\ll_\eps\exp(\eps\,\omega(m))$ for every fixed $\eps>0$. This still allows growth above any fixed power of the logarithm when $m$ has many distinct prime factors. The constants depend on $\eps$ through the dimension and exceptional set in (V). Taking $\eps$ to depend on $n$ would require additional uniformity.
+
+\hd{References}
+\small
+[1] S. Venkat, \href{https://hexagonmath.org/pdf/2612.00600v1#page=1}{Primitive Divisors and Multiple Representations on Fermat Cubic Twists}, Proposition 1.1, December 2026. See \href{https://www.erdosproblems.com/829}{Erd\H os Problem 829}. Allowing ordered pairs and zero coordinates changes $U(n)$ to a number at most $2U(n)+2$.
+
+[2] L. Alp\"oge, \href{https://alpo.ge/statements_only.tar.gz}{announced statements}, \texttt{VojtaConjecture.lean}, bounded-degree truncated inequality. See also the \href{https://amosturchet.github.io/0812-consequences/}{statement catalogue}. This note assumes the inequality and does not verify the announcement.
+
+[3] J. Nekov\'a\v r, \href{https://webusers.imj-prg.fr/~jan.nekovar/co/ln/el/el2.pdf#page=51}{Elliptic curves}, Theorem 3.2.6 (Lutz--Nagell).
+\end{document}
