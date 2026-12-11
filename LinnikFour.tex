@@ -1,0 +1,150 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{16,47,70}
+\definecolor{sea}{RGB}{0,103,102}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\setlength{\parskip}{4.2pt plus 0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\baselinestretch}{1.04}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{sea}\textbf{NUMBER THEORY / LINNIK--GOLDBACH}}
+\rhead{\small\sffamily\color{ink}RESEARCH DRAFT \quad / \quad 12 DEC 2026}
+\renewcommand{\headrulewidth}{0.45pt}
+\lfoot{\footnotesize\sffamily\color{ink}Geometric progressions and Goldbach representations}
+\rfoot{\small\sffamily\color{sea}\thepage}
+\newcommand{\hd}[1]{\par\medskip{\sffamily\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\titleblock}[1]{{\raggedright\sffamily\bfseries\color{ink}\fontsize{22}{25}\selectfont #1\par}\smallskip}
+\newcommand{\lab}[1]{\textbf{\color{sea}#1.}\ }
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\sg}{\operatorname{sig}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Number}{\#}
+\author{Hanxiao Zhang}
+\newcommand{\authoremail}{zhanghanxiao@westlake.edu.cn}
+\hypersetup{pdftitle={Geometric progressions of powers of two in the Linnik--Goldbach problem},pdfauthor={Hanxiao Zhang}}
+\begin{document}
+
+\titleblock{Geometric progressions of powers of two\\in the Linnik--Goldbach problem}
+{\sffamily\color{ink}\textbf{Hanxiao Zhang}\quad
+ \small\href{mailto:\authoremail}{\authoremail}\par}\smallskip
+
+\lab{Abstract} Assume the quantitative four-power estimate of Droll in the form recorded in [1]. For every sufficiently large even $N$, we construct four disjoint geometric progressions of powers of two with a common ratio. Choosing any one term from each progression leaves an even integer with many Goldbach representations. For fixed length $r$, there are $\gg_r(\log N)^5$ such ordered configurations. A separate argument gives growing sets of exponents without the progression constraint.
+
+\hd{1 \quad The problem and a small example}
+
+Write $G(M)$ for the number of pairs of primes $p\le q$ with $p+q=M$. For example, take $N=1000$ and consider the four columns
+\[
+ \{2,4\},\qquad \{8,16\},\qquad \{32,64\},\qquad \{128,256\}.
+\]
+All sixteen choices work. The entries below give the remainder $M$ after subtraction and, in parentheses, $G(M)$. A row specifies the first two terms and a column specifies the last two.
+\begin{center}
+\renewcommand{\arraystretch}{1.21}
+\begin{tabular}{c|cccc}
+ & $(32,128)$ & $(32,256)$ & $(64,128)$ & $(64,256)$\\ \hline
+$(2,8)$  & $830\ (22)$ & $702\ (31)$ & $798\ (38)$ & $670\ (21)$\\
+$(2,16)$ & $822\ (29)$ & $694\ (19)$ & $790\ (22)$ & $662\ (14)$\\
+$(4,8)$  & $828\ (34)$ & $700\ (24)$ & $796\ (14)$ & $668\ (11)$\\
+$(4,16)$ & $820\ (20)$ & $692\ (11)$ & $788\ (15)$ & $660\ (41)$
+\end{tabular}
+\end{center}
+We ask for this freedom of choice at every sufficiently large even integer. All logarithms are natural unless a base is displayed.
+
+\lab{Theorem 1} Assume (Q) on page 2. There is an absolute $\delta>0$ with the following property. For each fixed $r\ge2$ there exist $c_r>0$ and an integer $H_r\ge1$ such that, for every sufficiently large even $N$ and every integer $1\le s\le c_r\log N$, one can choose $h\in\{s,2s,\ldots,H_rs\}$ and positive integers $a_1,\ldots,a_4$ so that the four columns
+\[
+ \mathcal C_i=\{2^{a_i+jh}:0\le j<r\}\qquad(1\le i\le4)
+\]
+are disjoint. For every $u_i\in\mathcal C_i$ we have
+\[
+ D=u_1+u_2+u_3+u_4<N^{1-\delta},\qquad
+ G(N-D)\ge\frac{N}{800(\log N)^2}.
+\]
+For each $s$ there are $\gg_r(\log N)^4$ distinct parameter tuples $(a_1,a_2,a_3,a_4,h)$ of this kind. In particular one may fix $a_1,a_2,a_3,h$ and retain $\gg_r\log N$ choices of $a_4$.
+
+\newpage
+\hd{2 \quad From a weighted count to positive density}
+
+Put $L=\lfloor\log_2(N/(16(\log N)^2))\rfloor$, $[L]=\{1,\ldots,L\}$ and
+\[
+ M(\mathbf a)=N-\sum_{i=1}^4 2^{a_i},\qquad
+ R(M)=\sum_{\substack{p+q=M\\p,q\ {\rm prime}}}\log p\log q ,
+\]
+where the sum counts ordered pairs. The analytic hypothesis, for all sufficiently large even $N$, is
+\begin{equation}
+ \frac{1}{L^4}\sum_{\mathbf a\in[L]^4}R(M(\mathbf a))\ge\frac{N}{200}.\tag{Q}
+\end{equation}
+We use the prime-weighted conclusion of the four-power result under Dirichlet GRH in [1]. All deductions below take (Q) as input. An existence result alone would not supply this estimate. For this range of exponents, $M(\mathbf a)\sim N$ uniformly.
+
+\lab{Lemma 2} With $\mathbf a$ uniform in $[L]^4$ we have $\E R(M(\mathbf a))^2\ll N^2$, uniformly in $N$.
+
+\textit{Proof.} The Selberg sieve upper bound [2] gives
+\[
+ R(M)\ll N S(M),\qquad S(M)=\prod_{\substack{p\mid M\\p>2}}\left(1+\frac{1}{p-2}\right).
+\]
+There are $O(L)$ prime divisors, so the factors $p>L^2$ contribute at most $\exp(O(1/L))$. Expand the square of the remaining product as a divisor sum over odd squarefree $d$ supported on primes $\le L^2$, with multiplicative coefficients $g(1)=1$ and
+\[
+ g(p)=\left(1+\frac1{p-2}\right)^2-1\le C/p .
+\]
+Fix $a_2,a_3,a_4$. For $d>1$ the congruence $d\mid M$ forces $2^{a_1}$ to have a prescribed residue, so the conditional probability is at most $1/\ord_d(2)+1/L$. The total contribution of $1/L$ is $O((\log L)^{O(1)}/L)$ by Mertens' estimate.
+
+Group the other terms according to $2^j\le\ord_d(2)<2^{j+1}$ for $j\ge0$. Every prime dividing such a $d$ divides $Q_j=\prod_{t=1}^{2^{j+1}}(2^t-1)$. We have $\log Q_j\ll4^j$, hence
+\[
+ \sum_{d\ {\rm in\ group}\ j}g(d)
+ \le\prod_{\substack{p\mid Q_j\\p>2}}(1+C/p)\ll(1+j)^{O(1)}.
+\]
+For $p\le4^j+2$ this follows from Mertens' estimate. There are $O(4^j)$ remaining prime factors and their reciprocal sum is bounded. Summing with weight $2^{-j}$ and adding $d=1$ proves the lemma. \hfill$\square$
+
+\newpage
+\hd{3 \quad Many grids with a common step}
+
+Call $\mathbf a$ good if $R(M(\mathbf a))\ge N/400$. By (Q) the contribution of good tuples to the expectation is at least $N/400$. Lemma 2 and Cauchy--Schwarz give an absolute lower bound $\gamma>0$ for their density. Every good tuple satisfies the asserted bound for $G$, as one unordered pair contributes at most $2(\log N)^2$.
+
+Discard tuples with a coordinate within $\eps L$ of an endpoint or two coordinates within $2\eps L$ of each other. This costs $O(\eps+1/L)$ in density. Fix an absolute $\eps>0$ sufficiently small compared with $\gamma$. Partition $[L]$ into a sufficiently large fixed number of equal intervals of length $m\asymp L$, omitting a bounded remainder, so $m<\eps L/3$. Some product $I_1\times I_2\times I_3\times I_4$ of these intervals has a density at least $\rho>0$ of surviving good tuples, with $\rho$ absolute.
+
+The presence of one survivor ensures that the four intervals are disjoint and every exponent in them is at most $(1-\eps/2)L$. Thus all sums are $<N^{1-\delta}$ with $\delta=\eps/4$ for large $N$. The binary expansion of each sum recovers the four chosen exponents, one in each interval.
+
+\lab{Proof of Theorem 1} Choose $H=H_r$ by the finite multidimensional Szemer\'edi theorem [3]. Every subset of $[H]^4$ of density at least $\rho/2$ contains a grid
+\[
+ \mathbf b+t\{0,\ldots,r-1\}^4,\qquad 1\le t\le H .
+\]
+For a given $s$ partition each $I_i$ by residue modulo $s$. In each residue class cut the increasing sequence into disjoint blocks of $H$ terms, dropping fewer than $H$ terms. At most $sH$ points per interval are lost. Choose $c_r$ so small that $4sH/m\le\rho/4$ for all $1\le s\le c_r\log N$.
+
+The product blocks now miss at most $(\rho/4)m^4$ tuples. Those of density below $\rho/2$ contain at most $(\rho/2)m^4$ good tuples altogether. Thus at least $\rho m^4/(4H^4)$ product blocks have density at least $\rho/2$. Returning from block indices to exponents, each such block supplies a good grid of common step $h=st$. The base tuples are distinct since the blocks are disjoint. This gives $\gg_r m^4$ configurations. There are at most $H m^3$ possibilities for the first three starting points together with $h$, giving the last assertion. \hfill$\square$
+
+\lab{Corollary 3} For fixed $r$, varying $s$ yields $\gg_r(\log N)^5$ distinct ordered configurations in the box. Indeed each $h$ is of the form $st$ for at most $H$ pairs with $t\le H$. This order of magnitude is optimal within $[L]^4$, since all five parameters are at most $L$.
+
+\newpage
+\hd{4 \quad Growing columns without a prescribed shape}
+
+\lab{Theorem 4} Under (Q), for each $0<\alpha<1$ and every sufficiently large even $N$, there are disjoint sets of positive exponents $A_1,\ldots,A_4$ with
+\[
+ |A_i|\gg_\alpha(\log\log N)^{1/3}\quad(1\le i\le3),\qquad
+ |A_4|\gg_\alpha(\log N)^\alpha .
+\]
+Every choice $a_i\in A_i$ satisfies both inequalities in Theorem 1 with $u_i=2^{a_i}$.
+
+\textit{Proof.} Use the same dense product of intervals. Independently draw $k$ exponents from each of the first three intervals, uniformly with replacement. For $v\in I_4$ let $d_v$ be the density of good triples in its slice. The probability that every sampled triple works with $v$ is at least $d_v^{k^3}$.
+
+To see this inequality for a set of density $d$ in an $l$-fold product, condition on the samples in the first $l-1$ coordinates. If a fraction $z$ of the last coordinate works with all previous choices, the conditional success probability is $z^k$. Jensen gives a lower bound $(\E z)^k$. By induction on the slices and Jensen again, $\E z\ge d^{k^{l-1}}$. The base case $l=1$ is immediate.
+
+Summing over $v$ and applying Jensen once more, the expected number of common choices in $I_4$ is at least $m\rho^{k^3}$. Choose $k=\lfloor c_\alpha(\log m)^{1/3}\rfloor$ with $c_\alpha>0$ sufficiently small to make this at least $m^\alpha$. A repeated draw within any of the three intervals has probability $O(k^2/m)$, so these outcomes contribute only $O(k^2)$ to the expectation. Some sample with distinct draws therefore admits at least $m^\alpha/2$ common choices for large $m$. \hfill$\square$
+
+\lab{Scope} The four separated columns force four distinct binary digits. The carry $2^a+2^a=2^{a+1}$ would require a repeated exponent. Such tuples number only $O(L^3)$, so positive density in $[L]^4$ alone does not force a three-power representation or a zero shift.
+
+\hd{References}
+\small
+[1] A. D. Droll, \href{https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/tree/b9a1090c996159da138958e0939535a836e49d63}{\textit{goldbach-frontier}}, four-power result. For the precise form used here see the Goldbach workbench adaptation by cjz97, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/762c8e6972025590d824ad965b8da34794e4b2e1/lean/Conjectures/Goldbach/LinnikFourUnconditional.lean#L19-L23}{weighted theorem}, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/762c8e6972025590d824ad965b8da34794e4b2e1/lean/Conjectures/Goldbach/LinnikFourUnconditional/A1.lean#L202-L205}{quantitative statement} and \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/762c8e6972025590d824ad965b8da34794e4b2e1/lean/Conjectures/Cuts/Taskd7633dd858178f9bdbc49612.lean#L1483-L1532}{normalization}. The present paper uses this statement without recompiling the formalization.
+
+[2] R. C. Vaughan, \href{https://personal.science.psu.edu/rcv4/571s25/Class571-04.pdf#page=161}{\textit{The Selberg Sieve}}, Math 571, Chapter 4, p.~161 of the slides. The stated bound counts ordered pairs of primes.
+
+[3] H. Furstenberg and Y. Katznelson, \textit{An ergodic Szemer\'edi theorem for commuting transformations}, J. Analyse Math. \textbf{34} (1978), 275--291. See also \href{https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/mit18_225_f23_lec_full.pdf#page=25}{MIT 18.225, Theorem 0.2.6}.
+\end{document}
